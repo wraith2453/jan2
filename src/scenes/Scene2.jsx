@@ -26,8 +26,8 @@ export default function Scene2({ onNext }) {
 
         <SceneNavigation
           onNext={onNext}
-          label="continue"
-          ariaLabel="Continue to the next scene"
+          label="read the letter"
+          ariaLabel="Continue to the letter"
         />
       </div>
     </SceneWrapper>
