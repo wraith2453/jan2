@@ -2,14 +2,11 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import AmbientLavenderBg from './components/AmbientLavenderBg';
 import Scene1 from './scenes/Scene1';
 import Scene2 from './scenes/Scene2';
-import Scene3 from './scenes/Scene3';
-import Scene4 from './scenes/Scene4';
-import Scene5 from './scenes/Scene5';
 import Scene6 from './scenes/Scene6';
 import Scene7 from './scenes/Scene7';
 import Scene8 from './scenes/Scene8';
 
-const TOTAL_SCENES = 8;
+const TOTAL_SCENES = 5;
 const TRANSITION_GUARD_MS = 550;
 
 export default function App() {
@@ -38,8 +35,8 @@ export default function App() {
     }, TRANSITION_GUARD_MS);
   }, []);
 
-  const showSharedLavenderBg = scene >= 1 && scene <= 4;
-  const showProgressDots = scene >= 2 && scene <= 7;
+  const showSharedLavenderBg = scene >= 1 && scene <= 2;
+  const showProgressDots = scene >= 2 && scene <= 4;
 
   return (
     <main className="app-shell">
@@ -63,12 +60,9 @@ export default function App() {
 
       {scene === 1 && <Scene1 onNext={goToNextScene} />}
       {scene === 2 && <Scene2 onNext={goToNextScene} />}
-      {scene === 3 && <Scene3 onNext={goToNextScene} />}
-      {scene === 4 && <Scene4 onNext={goToNextScene} />}
-      {scene === 5 && <Scene5 onNext={goToNextScene} />}
-      {scene === 6 && <Scene6 onNext={goToNextScene} />}
-      {scene === 7 && <Scene7 onNext={goToNextScene} />}
-      {scene === 8 && <Scene8 />}
+      {scene === 3 && <Scene6 onNext={goToNextScene} />}
+      {scene === 4 && <Scene7 onNext={goToNextScene} />}
+      {scene === 5 && <Scene8 />}
     </main>
   );
 }
