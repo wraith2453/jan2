@@ -1,0 +1,1066 @@
+/* ============================================================================
+   A Little World for Ridhi — Scene & Component Styles
+   Mobile-first layouts crafted for 360px–430px portrait phones.
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   SCENE 1 — "hey cutie"
+   ---------------------------------------------------------------------------- */
+.scene1 {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.scene1__stage {
+  position: relative;
+  width: 100%;
+  min-height: 50svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.scene1__title {
+  font-family: var(--font-signature);
+  font-size: clamp(3.3rem, 15vw, 5.2rem);
+  line-height: 1.15;
+  color: var(--violet-deep);
+  text-shadow: 0 2px 24px rgba(251, 247, 240, 0.9);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 1200ms var(--ease-gentle),
+    transform 1200ms var(--ease-gentle);
+}
+
+.scene1__title--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scene1__title--fading {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.scene1__prompt {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  color: var(--violet-muted);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 900ms var(--ease-gentle);
+}
+
+.scene1__prompt--visible {
+  opacity: 1;
+  animation: gentlePulse 3s var(--ease-breath) infinite;
+}
+
+/* ----------------------------------------------------------------------------
+   SCENE 2 — THE BIRTHDAY QUESTION & CANDLE
+   ---------------------------------------------------------------------------- */
+.scene2__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2.2rem;
+  width: 100%;
+}
+
+.scene2__question {
+  font-family: var(--font-signature);
+  font-size: clamp(2.2rem, 9.5vw, 3.25rem);
+  line-height: 1.24;
+  color: var(--violet-deep);
+  max-width: 15ch;
+  text-shadow: 0 2px 18px rgba(251, 247, 240, 0.85);
+}
+
+.scene2__wish-wrap {
+  min-height: 2.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.scene2__wish {
+  font-family: var(--font-signature);
+  font-size: clamp(1.9rem, 7.6vw, 2.6rem);
+  color: var(--violet-deep);
+  line-height: 1.25;
+  animation: gentleFadeUp 950ms var(--ease-gentle) both;
+}
+
+.scene2__hint {
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+  opacity: 0.82;
+}
+
+/* BirthdayCandle component */
+.candle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 2.4rem;
+}
+
+.candle__flame-hit {
+  position: relative;
+  width: 68px;
+  height: 76px;
+  margin-bottom: -14px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: 50%;
+  z-index: 4;
+}
+
+.candle__flame-hit:disabled {
+  cursor: default;
+}
+
+.candle__glow {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 232, 179, 0.72) 0%, rgba(242, 169, 107, 0.22) 45%, transparent 72%);
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: flameGlow 2.4s var(--ease-breath) infinite;
+}
+
+.candle__glow--out {
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.candle__flame {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  width: 20px;
+  height: 36px;
+  transform-origin: 50% 88%;
+  transform: translateX(-50%);
+  animation: flameFlicker 1.55s var(--ease-breath) infinite;
+  pointer-events: none;
+}
+
+.candle__flame--blowing {
+  animation: flameExtinguish 780ms ease-in-out forwards;
+}
+
+.candle__flame--out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.candle__smoke {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  width: 26px;
+  height: 72px;
+  pointer-events: none;
+  animation: smokeRise 2.4s var(--ease-gentle) forwards;
+}
+
+.candle__smoke--two {
+  animation-delay: 280ms;
+  opacity: 0;
+}
+
+.candle__svg {
+  width: 78px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 12px 18px rgba(86, 69, 108, 0.14));
+}
+
+/* ----------------------------------------------------------------------------
+   SCENE 3 — "yep, it is you my lady" + Butterfly
+   ---------------------------------------------------------------------------- */
+.scene3__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.scene3__title {
+  font-family: var(--font-signature);
+  font-size: clamp(2.4rem, 10.5vw, 3.6rem);
+  line-height: 1.2;
+  color: var(--violet-deep);
+  text-shadow: 0 2px 20px rgba(251, 247, 240, 0.85);
+}
+
+.scene3__caption-row {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.65rem;
+  padding-inline: 2.2rem;
+}
+
+.scene3__hashtag {
+  font-family: var(--font-signature);
+  font-size: clamp(2rem, 8.5vw, 2.75rem);
+  color: var(--mauve-dusty);
+  letter-spacing: 0.02em;
+}
+
+.scene3__butterfly {
+  position: absolute;
+  top: -34px;
+  right: -28px;
+  width: 68px;
+  pointer-events: none;
+}
+
+/* Butterfly component */
+.butterfly {
+  display: inline-block;
+  width: 100%;
+  animation: butterflyFloat 5.2s var(--ease-breath) infinite;
+}
+
+.butterfly__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 4px 10px rgba(98, 80, 116, 0.16));
+}
+
+.butterfly__wing-left {
+  transform-box: view-box;
+  transform-origin: 50px 42px;
+  animation: wingFlapLeft 1.25s var(--ease-breath) infinite;
+}
+
+.butterfly__wing-right {
+  transform-box: view-box;
+  transform-origin: 50px 42px;
+  animation: wingFlapRight 1.25s var(--ease-breath) infinite;
+}
+
+/* ----------------------------------------------------------------------------
+   SCENE 4 — THE LOTUS REVEAL
+   ---------------------------------------------------------------------------- */
+.scene4__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.scene4__lotus-wrap {
+  width: min(215px, 56vw);
+  margin-bottom: 0.5rem;
+}
+
+.scene4__name {
+  font-family: var(--font-signature);
+  font-size: clamp(3.4rem, 15vw, 5rem);
+  line-height: 1.08;
+  color: var(--violet-deep);
+  text-shadow: 0 2px 22px rgba(251, 247, 240, 0.9);
+}
+
+.scene4__hashtag {
+  font-family: var(--font-signature);
+  font-size: clamp(1.85rem, 8vw, 2.4rem);
+  color: var(--violet-muted);
+}
+
+/* Lotus blooming animation */
+.lotus {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lotus--breathe {
+  animation: lotusBreath 6s var(--ease-breath) infinite;
+}
+
+.lotus__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 10px 22px rgba(106, 86, 128, 0.14));
+}
+
+.lotus__petal {
+  transform-box: view-box;
+  transform-origin: 100px 128px;
+  transition:
+    transform 1900ms var(--ease-gentle),
+    opacity 1200ms var(--ease-gentle);
+}
+
+.lotus--closed .lotus__petal--outer-left {
+  transform: rotate(36deg) scale(0.86);
+  opacity: 0.72;
+}
+.lotus--closed .lotus__petal--outer-right {
+  transform: rotate(-36deg) scale(0.86);
+  opacity: 0.72;
+}
+.lotus--closed .lotus__petal--mid-left {
+  transform: rotate(22deg) scale(0.9);
+  opacity: 0.82;
+}
+.lotus--closed .lotus__petal--mid-right {
+  transform: rotate(-22deg) scale(0.9);
+  opacity: 0.82;
+}
+.lotus--closed .lotus__petal--inner-left {
+  transform: rotate(10deg) scale(0.94);
+}
+.lotus--closed .lotus__petal--inner-right {
+  transform: rotate(-10deg) scale(0.94);
+}
+.lotus--closed .lotus__petal--center {
+  transform: scale(0.94);
+}
+
+.lotus--bloomed .lotus__petal--outer-left {
+  transform: rotate(-4deg) scale(1);
+  transition-delay: 120ms;
+}
+.lotus--bloomed .lotus__petal--outer-right {
+  transform: rotate(4deg) scale(1);
+  transition-delay: 120ms;
+}
+.lotus--bloomed .lotus__petal--mid-left {
+  transform: rotate(-2deg) scale(1);
+  transition-delay: 300ms;
+}
+.lotus--bloomed .lotus__petal--mid-right {
+  transform: rotate(2deg) scale(1);
+  transition-delay: 300ms;
+}
+.lotus--bloomed .lotus__petal--inner-left {
+  transform: rotate(0deg) scale(1);
+  transition-delay: 480ms;
+}
+.lotus--bloomed .lotus__petal--inner-right {
+  transform: rotate(0deg) scale(1);
+  transition-delay: 480ms;
+}
+.lotus--bloomed .lotus__petal--center {
+  transform: scale(1);
+  transition-delay: 640ms;
+}
+
+.lotus__core {
+  transition: opacity 1000ms var(--ease-gentle) 720ms;
+}
+
+.lotus--closed .lotus__core {
+  opacity: 0.25;
+}
+
+.lotus--bloomed .lotus__core {
+  opacity: 1;
+}
+
+/* ----------------------------------------------------------------------------
+   SCENE 5 — "dreams that were real" (Lavender & Dusty-Mauve Scrapbook)
+   ---------------------------------------------------------------------------- */
+.scene5 {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(251, 247, 240, 0.72) 0%, transparent 45%),
+    radial-gradient(circle at 90% 25%, rgba(217, 194, 206, 0.45) 0%, transparent 48%),
+    radial-gradient(circle at 18% 72%, rgba(203, 184, 223, 0.42) 0%, transparent 50%),
+    linear-gradient(180deg, #ede4f2 0%, #e7d9e5 52%, #dfd2e4 100%);
+  padding-top: calc(3.2rem + var(--safe-top));
+  padding-bottom: calc(3.5rem + var(--safe-bottom));
+}
+
+.scene5__paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.32;
+  background-image:
+    radial-gradient(rgba(127, 107, 153, 0.14) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(184, 148, 168, 0.1) 0.7px, transparent 0.7px);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+}
+
+.scene5__header {
+  position: relative;
+  text-align: center;
+  margin-bottom: 1.8rem;
+  width: 100%;
+}
+
+.scene5__heading {
+  font-family: var(--font-signature);
+  font-size: clamp(2.5rem, 11.5vw, 3.6rem);
+  line-height: 1.15;
+  color: var(--violet-deep);
+}
+
+.scene5__sub {
+  margin-top: 0.35rem;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+}
+
+.scene5__header-butterfly {
+  position: absolute;
+  top: -14px;
+  right: 2px;
+  width: 44px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Scattered Polaroid-style collage */
+.scrapbook-collage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.35rem;
+  margin-bottom: 2.5rem;
+}
+
+.polaroid-slot {
+  width: 88%;
+  max-width: 295px;
+}
+
+.polaroid-slot:nth-child(odd) {
+  align-self: flex-start;
+  margin-left: 0.35rem;
+}
+
+.polaroid-slot:nth-child(even) {
+  align-self: flex-end;
+  margin-right: 0.35rem;
+}
+
+/* PolaroidCard component (NO photos — text & CSS/SVG botanical motifs) */
+.polaroid {
+  position: relative;
+  background: var(--cream-soft);
+  padding: 0.8rem 0.8rem 1.15rem;
+  border-radius: 3px;
+  border: 1px solid rgba(184, 148, 168, 0.25);
+  box-shadow:
+    0 10px 24px rgba(74, 56, 92, 0.12),
+    0 2px 5px rgba(74, 56, 92, 0.06);
+  transform: rotate(var(--card-rot, 0deg));
+  transition: transform 450ms var(--ease-gentle), box-shadow 450ms var(--ease-gentle);
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) translateY(-2px);
+  box-shadow: 0 14px 28px rgba(74, 56, 92, 0.16);
+}
+
+.polaroid__tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 68px;
+  height: 21px;
+  transform: translateX(-50%) rotate(var(--tape-rot, -3deg));
+  background: rgba(217, 194, 206, 0.56);
+  border-inline: 1px dashed rgba(255, 255, 255, 0.55);
+  box-shadow: 0 2px 4px rgba(74, 56, 92, 0.08);
+  pointer-events: none;
+}
+
+.polaroid__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(155deg, #f3ebf6 0%, #eadde7 100%);
+  border: 1px solid rgba(184, 148, 168, 0.22);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.9rem;
+  gap: 0.45rem;
+}
+
+.polaroid__motif {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.86;
+}
+
+.polaroid__placeholder {
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--violet-deep);
+  line-height: 1.4;
+}
+
+.polaroid__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.72rem;
+  padding-inline: 0.15rem;
+}
+
+.polaroid__title {
+  font-family: var(--font-signature);
+  font-size: 1.55rem;
+  color: var(--violet-deep);
+  line-height: 1.1;
+}
+
+.polaroid__tag {
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  color: var(--ink-muted);
+}
+
+/* Vertical scrapbook journal divider */
+.journal-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  width: 100%;
+  margin: 0.4rem 0 1.4rem;
+  color: var(--mauve-dusty);
+  font-size: 0.82rem;
+  font-style: italic;
+  letter-spacing: 0.08em;
+}
+
+.journal-divider::before,
+.journal-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184, 148, 168, 0.55), transparent);
+}
+
+/* Torn-paper journal cards */
+.scrapbook-journal {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.45rem;
+}
+
+.journal-card {
+  position: relative;
+  background: var(--cream-soft);
+  padding: 1.25rem 1.2rem 1.35rem;
+  border-radius: 2px;
+  box-shadow: 0 8px 22px rgba(74, 56, 92, 0.1);
+  border-inline: 1px solid rgba(184, 148, 168, 0.22);
+  /* Subtle CSS torn-paper top and bottom edges */
+  clip-path: polygon(
+    0% 2%, 5% 0%, 11% 2.2%, 17% 0.4%, 24% 2%, 31% 0.3%, 38% 1.8%, 46% 0%,
+    53% 2%, 60% 0.2%, 68% 1.9%, 75% 0.4%, 82% 2%, 89% 0.2%, 95% 1.8%, 100% 0.4%,
+    100% 98%, 94% 100%, 88% 97.8%, 81% 99.6%, 74% 98%, 67% 99.8%, 59% 98.1%, 52% 99.8%,
+    44% 98%, 37% 99.6%, 29% 98.2%, 22% 100%, 15% 98%, 8% 99.6%, 2% 98.2%, 0% 99.6%
+  );
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 850ms var(--ease-gentle),
+    transform 850ms var(--ease-gentle);
+}
+
+.journal-card--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.journal-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.journal-card__title {
+  font-family: var(--font-signature);
+  font-size: 1.7rem;
+  color: var(--violet-deep);
+  line-height: 1.1;
+}
+
+.journal-card__date {
+  font-family: var(--font-serif);
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.journal-card__caption {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  color: var(--ink-primary);
+  line-height: 1.55;
+  padding: 0.55rem 0.75rem;
+  background: rgba(233, 223, 242, 0.36);
+  border-left: 2px solid var(--mauve-dusty);
+  border-radius: 0 4px 4px 0;
+}
+
+.journal-card__note {
+  margin-top: 0.65rem;
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.journal-card__botanical {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  width: 28px;
+  height: 28px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ----------------------------------------------------------------------------
+   STORYBOOK SKY (Shared architecture for Scenes 6 & 7, varied composition)
+   ---------------------------------------------------------------------------- */
+.storybook-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.storybook-bg--letter {
+  background: linear-gradient(180deg, #8b74a8 0%, #a58ebd 46%, #c8b2d6 78%, #d9c8e0 100%);
+}
+
+.storybook-bg--poem {
+  background: linear-gradient(180deg, #7e689c 0%, #9b84b4 48%, #c2acd2 80%, #d4c4dd 100%);
+}
+
+.storybook-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.storybook-cloud-a {
+  animation: cloudDriftSlow 18s var(--ease-breath) infinite;
+}
+
+.storybook-cloud-b {
+  animation: cloudDriftAlt 22s var(--ease-breath) infinite;
+}
+
+/* ----------------------------------------------------------------------------
+   SCENE 6 — THE LETTER & ENVELOPE
+   ---------------------------------------------------------------------------- */
+.scene6 {
+  padding-top: calc(3.2rem + var(--safe-top));
+  padding-bottom: calc(3rem + var(--safe-bottom));
+}
+
+.scene6__intro {
+  text-align: center;
+  margin-bottom: 1.8rem;
+  color: var(--ink-light);
+  text-shadow: 0 2px 14px rgba(63, 49, 78, 0.25);
+}
+
+.scene6__label {
+  font-family: var(--font-signature);
+  font-size: clamp(2.3rem, 10vw, 3.2rem);
+  line-height: 1.15;
+}
+
+.scene6__hint {
+  margin-top: 0.3rem;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  font-style: italic;
+  opacity: 0.9;
+}
+
+/* Envelope component */
+.envelope-stage {
+  position: relative;
+  width: 100%;
+  max-width: 310px;
+  aspect-ratio: 16 / 11;
+  margin: 1rem auto 1.4rem;
+  perspective: 900px;
+  animation: envelopeFloat 4.8s var(--ease-breath) infinite;
+}
+
+.envelope-stage--opening {
+  animation: none;
+}
+
+.envelope-button {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 6px;
+}
+
+.envelope__body {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #efe2cc 0%, #e7d6ba 100%);
+  box-shadow: 0 18px 36px rgba(52, 38, 66, 0.26);
+  overflow: hidden;
+  border: 1px solid rgba(128, 104, 82, 0.22);
+}
+
+.envelope__letter-peek {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 10%;
+  height: 76%;
+  background: var(--paper-antique);
+  border-radius: 3px;
+  border: 1px solid rgba(145, 118, 92, 0.22);
+  box-shadow: 0 -2px 10px rgba(74, 56, 92, 0.08);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: transform 900ms var(--ease-gentle) 360ms;
+  z-index: 2;
+}
+
+.envelope-stage--opening .envelope__letter-peek {
+  transform: translateY(-58%);
+}
+
+.envelope__peek-line {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(127, 107, 153, 0.22);
+}
+
+.envelope__peek-line--short {
+  width: 55%;
+}
+
+.envelope__peek-line--med {
+  width: 78%;
+}
+
+.envelope__front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.envelope__front-left {
+  position: absolute;
+  inset: 0;
+  background: #ead9be;
+  clip-path: polygon(0 0, 52% 54%, 0 100%);
+}
+
+.envelope__front-right {
+  position: absolute;
+  inset: 0;
+  background: #e5d2b5;
+  clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+}
+
+.envelope__front-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #f0e3cd 0%, #e4d1b4 100%);
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 252, 245, 0.45);
+}
+
+.envelope__flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(180deg, #f4ead6 0%, #e6d5ba 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 680ms var(--ease-gentle);
+  z-index: 4;
+  backface-visibility: hidden;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+
+.envelope-stage--opening .envelope__flap {
+  transform: rotateX(175deg);
+  z-index: 1;
+}
+
+.envelope__seal {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #c89cb2 0%, #a2728d 72%, #865a73 100%);
+  box-shadow: 0 4px 10px rgba(74, 56, 92, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cream-soft);
+  font-size: 0.95rem;
+  z-index: 5;
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+
+.envelope-stage--opening .envelope__seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.7);
+}
+
+/* Opened antique paper letter panel */
+.letter-panel {
+  position: relative;
+  width: 100%;
+  max-height: 68svh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background:
+    linear-gradient(180deg, rgba(255, 251, 243, 0.65) 0%, transparent 12%),
+    linear-gradient(165deg, #f8f1e4 0%, #f2e8d6 100%);
+  border: 1px solid var(--paper-edge);
+  border-radius: 6px;
+  padding: 1.75rem 1.35rem 2rem;
+  box-shadow:
+    0 20px 44px rgba(52, 38, 66, 0.24),
+    inset 0 0 28px rgba(196, 174, 142, 0.16);
+  color: var(--ink-paper);
+  animation: gentleFadeUp 800ms var(--ease-gentle) both;
+}
+
+.letter-panel__flourish {
+  text-align: center;
+  color: var(--mauve-dusty);
+  font-size: 0.95rem;
+  letter-spacing: 0.4em;
+  margin-bottom: 1.15rem;
+  opacity: 0.78;
+}
+
+.letter-panel__paragraph {
+  font-family: var(--font-serif);
+  font-size: 0.97rem;
+  line-height: 1.74;
+  margin-bottom: 1rem;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: gentleFadeUp 800ms var(--ease-gentle) forwards;
+}
+
+.letter-panel__paragraph:first-of-type {
+  font-style: italic;
+  font-size: 1.04rem;
+}
+
+.letter-panel__paragraph:last-of-type {
+  margin-bottom: 0;
+  font-style: italic;
+  color: #5b4638;
+}
+
+/* ----------------------------------------------------------------------------
+   SCENE 7 — THE POEM
+   ---------------------------------------------------------------------------- */
+.scene7 {
+  padding-top: calc(3.4rem + var(--safe-top));
+  padding-bottom: calc(4.2rem + var(--safe-bottom));
+}
+
+.poem-wrap {
+  width: 100%;
+  background: rgba(251, 247, 240, 0.16);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(251, 247, 240, 0.24);
+  border-radius: 10px;
+  padding: 1.85rem 1.3rem 2.2rem;
+  color: #fbf7ff;
+  box-shadow: 0 18px 40px rgba(56, 40, 74, 0.18);
+  text-align: center;
+}
+
+.poem-title {
+  font-family: var(--font-signature);
+  font-size: clamp(2.25rem, 10vw, 3.1rem);
+  line-height: 1.2;
+  margin-bottom: 1.75rem;
+  color: #fdf9ff;
+  text-shadow: 0 2px 16px rgba(62, 46, 82, 0.28);
+}
+
+.poem-stanzas {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.poem-stanza {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 1200ms var(--ease-gentle),
+    transform 1200ms var(--ease-gentle);
+}
+
+.poem-stanza--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.poem-line {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  line-height: 1.8;
+  color: rgba(253, 249, 255, 0.95);
+  text-shadow: 0 1px 8px rgba(58, 42, 76, 0.2);
+}
+
+.poem-final {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(251, 247, 240, 0.25);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  color: #fff9f0;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 1500ms var(--ease-gentle),
+    transform 1500ms var(--ease-gentle);
+}
+
+.poem-final--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ----------------------------------------------------------------------------
+   SCENE 8 — THE FINAL MESSAGE (Solid muted purple, zero decorations)
+   ---------------------------------------------------------------------------- */
+.scene8 {
+  background-color: var(--violet-solid);
+  padding: calc(2rem + var(--safe-top)) calc(1.75rem + var(--safe-right))
+    calc(2rem + var(--safe-bottom)) calc(1.75rem + var(--safe-left));
+}
+
+.scene8__inner {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2.3rem;
+}
+
+.scene8__message {
+  font-family: var(--font-serif);
+  font-size: clamp(1.06rem, 4.4vw, 1.22rem);
+  line-height: 1.82;
+  color: rgba(246, 241, 251, 0.92);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 1500ms var(--ease-gentle),
+    transform 1500ms var(--ease-gentle);
+}
+
+.scene8__message--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scene8__closing {
+  font-family: var(--font-signature);
+  font-size: clamp(2.15rem, 9.4vw, 3rem);
+  line-height: 1.3;
+  color: #fdfaff;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 1600ms var(--ease-gentle),
+    transform 1600ms var(--ease-gentle);
+}
+
+.scene8__closing--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
